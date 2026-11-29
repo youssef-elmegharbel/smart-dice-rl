@@ -15,7 +15,7 @@ An agent learns to play a Snakes and Ladders board by choosing the dice value. T
 │   ├── summary.csv      summary table of the core experiments
 │   └── *.json           one result file per challenge
 ├── figures/             all plots
-└── docs/                course project description and final report
+└── docs/                course project description
 ```
 
 | File in `src/` | Purpose | Output |
@@ -85,7 +85,7 @@ python src/demo.py | Out-File -Encoding utf8 results/logs/demo_output.txt
 - Invalid-move rule (documented): overshooting N is penalised −10 and the agent **stays put** (the move still counts). Exact landing on N is required.
 - Episode ends at the goal (terminated) or at a step cap (truncated: 100/150/300 steps).
 - Boards: reproducible random boards (3/3, 5/5, 8/8 snakes/ladders, `make_board`), shown in `figures/boards.png`.
-  Boards are rejected if the goal is unreachable, if BFS optimum is too trivial (< 5/7/12 moves), or if they contain a **positive-reward cycle** (see "Reward hacking").
+  Boards are rejected if the goal is unreachable, if BFS optimum is too trivial (< 5/7/12 moves), or if they contain a **positive-reward cycle** (see finding 6).
 
 ## Algorithms and why
 - **Q-Learning** (tabular, off-policy TD): `Q(s,a) += α[r + γ max Q(s',·) − Q]`. Exact fit for a small discrete MDP; baseline required by the spec.
@@ -93,7 +93,8 @@ python src/demo.py | Out-File -Encoding utf8 results/logs/demo_output.txt
 - **DQN** (SB3): Q-Learning with a neural net, replay buffer and target network; the value-based deep method (Challenge 5), generalises across states.
 - **PPO** (SB3): clipped-objective policy-gradient actor-critic; the stable, standard policy-based method.
 - **A2C** (SB3): synchronous advantage actor-critic; the simple fast on-policy actor-critic, a useful contrast to PPO.
-(The classroom post asks for three DRL algorithms: DQN, PPO, A2C. Q-Learning/SARSA are included because the course document requires them.)
+
+Q-Learning and SARSA are included because the course document compares them; DQN, PPO and A2C are the three deep RL methods.
 
 Budgets: tabular 3k/6k/15k episodes (α=0.1, γ=0.99, ε 1→0.05 linearly over 60%); SB3 40k/80k/200k steps.
 
@@ -110,6 +111,7 @@ BFS optimum: 5 / 7 / 12 moves. Evaluation success = 100 % for every algorithm an
 | | DQN / PPO / A2C | 12.0 / 12.0 / 12.0 | 133 / 133 / 131.7 | 3/3 each | 2434 / 840 / 443 | 154 / 199 / 183 |
 
 \*Convergence criterion: first training episode where the rolling-100 mean of moves per episode (with exploration on) is ≤ 1.25 × BFS optimum.
+
 Plots in `figures/`: `reward_vs_episodes.png`, `moves_vs_episodes.png`, `success_vs_episodes.png`, `qlearning_vs_sarsa.png`, `success_vs_env_steps.png`.
 
 ## Findings / answers (short)
@@ -181,7 +183,62 @@ Tabular Q-Learning / SARSA, 20k/40k/80k episodes, α=0.05, 3 seeds, 2000 evaluat
 | N=50 | 21.01 | 23.49 | 31.92 | 22.80 | 21.58 | 75% / 75% |
 | N=100 | 49.82 | 54.36 | 115.18 | 51.55 | 53.84 | 78% / 78% |
 
-Both learn a clearly better-than-fixed policy but stay slightly above the exact optimum; per-seed noise is large on the bigger boards (SARSA vs Q-Learning ordering flips between boards, so no conclusion about which is better). Policy agreement is below 100% partly because rarely visited squares are poorly estimated and some actions are near-ties. No plots were made for this challenge yet.
+Both learn a clearly better-than-fixed policy but stay slightly above the exact optimum; per-seed noise is large on the bigger boards (SARSA vs Q-Learning ordering flips between boards, so no conclusion about which is better). Policy agreement is below 100% partly because rarely visited squares are poorly estimated and some actions are near-ties. No plots were produced for this challenge.
+
+## Challenge 2 – Limited special action: one snake shield (`src/special_action.py`, `results/special_action.json`)
+Tested on the random-dice game (with agent-chosen dice the agent can already steer around snakes, so a shield adds little there). State = (square, shield left ∈ {0,1}); action = (dice mode, use shield) → 4 actions. Spending the shield consumes it whether or not it was needed; if the roll lands on a snake head the snake is ignored (the agent stays on that square, −1). Reference = exact value iteration on the extended state; Q-Learning 30k/60k/100k episodes, 3 seeds, 3000 evaluation games, expected turns to finish (lower is better).
+
+| Board | Optimal, no shield | Optimal, with shield | Q-Learning, no shield | Q-Learning, with shield |
+|---|---|---|---|---|
+| N=30 | 15.02 | 12.82 | 15.39 | 14.78 |
+| N=50 | 20.94 | 18.10 | 21.63 | **21.65** |
+| N=100 | 49.40 | 44.84 | 53.66 | 45.85 |
+
+- The shield is worth 2–5 turns under optimal play. The optimal policy spends it in stretches of squares just before a snake head (e.g. squares 18–22 on N=30), i.e. it is a *positional* decision, which is why the shield flag must be in the state.
+- Q-Learning exploited it fully on N=100 (45.9 vs 44.8) and partly on N=30, but **not at all on N=50** (21.65, same as without a shield): with the doubled state space and the same training budget it had not found the use of the shield. More episodes or a lower learning rate would probably fix this; I did not test that. Win rate is 100% in all cases.
+
+## Challenge 3 – Dynamic board (`src/dynamic_board.py`, `results/dynamic_board.json`, `figures/dynamic_adaptation.png`)
+Setup: N=30, 3 snakes + 3 ladders, a new random board every episode (200 training boards, tested on 50 **unseen** boards, BFS optimum ≥ 5 moves). A position-only agent cannot know the board, so the observation includes it. PPO (2×128 MLP, 400k steps, 1 seed) with two observations: **full** = one-hot position + jump offset of every square; **local** = position + landing offset and invalid flag for each of the 6 dice values (one-move lookahead). Metrics are on the 50 unseen boards.
+
+| Agent | Success | Moves / BFS optimum | Optimal on |
+|---|---|---|---|
+| Random policy | 100% | 3.09 | 0% |
+| Position-only tabular Q (trained on 1 board) | 18% | 1.78 (successful games) | 2% |
+| PPO, full board observation | 78% | 1.48 | 12% |
+| PPO, local lookahead observation | **100%** | **1.03** | **84%** |
+
+Findings:
+- **Without the board in its observation the learned policy does not transfer** (18% success): it memorised one board's layout.
+- **Generalisation works with the right observation, and more information was not better**: the local lookahead agent is near-optimal on boards it never saw, while the full-information agent (a harder 60-dim input where the network must infer shortest paths itself) failed 22% of games within the cap. This single-seed result probably reflects the 400k-step budget; I did not test longer training or more seeds.
+- **Adaptation** (position-only Q-Learning, board swapped after 3000 episodes; plot in `figures/dynamic_adaptation.png`): both test boards happened to have BFS optimum 5. With ε kept at 0.05 the agent stayed at ≈6.2 moves/episode for about 2700 episodes after the swap and improved to ≈5.3 in the last 300. With ε reset to 0.3 it averaged ≈6.7 over the first 1500 episodes and ≈6.2 over the last 1500. These are training moves, so the higher ε adds random moves and the two curves do not compare policy quality directly. With one seed and one pair of boards, I draw no conclusion beyond "after a change the old values mislead the agent and it must unlearn them".
+
+## Challenge 4 – Two players (`src/multiplayer.py`, `results/multiplayer.json`)
+Two players race on the same board with random dice and the dice-mode decision from Challenge 1 (one die / lower of two); first to land exactly on N wins; no captures or blocking, so the game is a pure race. The agent sees (own square, opponent square), learns tabular Q-Learning (80k / 150k episodes, reward +1 win / −1 loss), first mover is random. 3 seeds, 3000 evaluation games each. "Mirror" = the opponent's own rule playing against itself (what no learning gives, ≈50%).
+
+| Opponent | N=30 win rate (mirror) | N=50 win rate (mirror) |
+|---|---|---|
+| rule: always one die | 53.9% (50.3%) | 55.0% (50.4%) |
+| rule: random mode | 58.1% (50.7%) | 61.2% (49.2%) |
+| rule: optimal solo policy (value iteration) | 48.9% (50.2%) | 48.2% (51.7%) |
+
+- The agent beats the weak rules (one die, random mode) by learning the better mode on the squares where it matters. The edge is modest (4–11 points) because the dice dominate a race game.
+- Against the optimal solo policy the agent stays at ~48–49%. The players cannot block each other, so there is probably little to gain over that policy; the deficit is likely learning error from tabular Q on a 900–2500-state space with sparse ±1 reward (not tested).
+- The opponent's square is part of the state, so the agent could change its risk-taking depending on who is ahead. I did not measure whether this helps.
+
+## Challenge 5 – DQN vs tabular Q-Learning on larger boards (`src/large_boards.py`, `results/large_boards.json`)
+Boards built by `make_large` (n/12.5 snakes and ladders, no reward cycles; the N=100 board here differs from the core Exp3 board). Spec reward, deterministic core game, 2 seeds. Q-Learning: 15k/40k/80k episodes; DQN (SB3, same hyper-parameters as core): 200k/400k/800k steps.
+
+| Board | BFS optimum | Q-Learning moves | DQN moves | Q-Learning episodes to converge* | DQN episodes to converge* | Q-Learning time | DQN time |
+|---|---|---|---|---|---|---|---|
+| N=100 | 12 | 12 / 12 | 12 / 12 | ≈5,700 | ≈2,300 | 2 s | 113 s |
+| N=200 | 16 | 17 / 17 | 17 / 17 | ≈20,300 | ≈3,900 | 10 s | 214 s |
+| N=400 | 20 | 20 / 20 | 20 / 20 | ≈38,800 | ≈5,500 | 20 s | 331 s |
+
+\*first training episode where the rolling-100 mean moves ≤ 1.25 × optimum.
+
+- Both reach 100% success everywhere; on N=200 both settle on 17 moves, one above the optimum (both seeds), so neither is perfect.
+- DQN's advantage in *episodes* grows with board size (2.5× → 5× → 7×), consistent with the network sharing what it learns between squares while the table must visit every (square, action) pair. The two use different exploration schedules and budgets, which also affects these ratios.
+- In *wall-clock time* tabular Q-Learning is about 16–47× cheaper at every size tested, so DQN's sample-efficiency only pays off when environment steps are expensive. Boards of up to 400 squares are still far below where a table stops fitting in memory, which is where DQN becomes necessary.
 
 ## Challenge 6 – Reward shaping (`src/reward_shaping.py`, `results/reward_shaping.json`, `figures/reward_shaping.png`)
 Q-Learning, 5 seeds, same budgets as the core runs. Learning uses the variant reward; "solved/optimal" and moves are measured on the true game (reach N; BFS-optimal moves). Fourth board = the earlier N=50 board that has a positive-reward cycle.
@@ -202,61 +259,5 @@ Findings:
 - **The simplest fix is to reward only what you want** (goal bonus + per-step cost): optimal on all four boards, including the exploitable one.
 - Caveat: only Q-Learning was tested, and no shaped variant was tried on the deep algorithms.
 
-## Challenge 3 – Dynamic board (`src/dynamic_board.py`, `results/dynamic_board.json`, `figures/dynamic_adaptation.png`)
-Setup: N=30, 3 snakes + 3 ladders, a new random board every episode (200 training boards, tested on 50 **unseen** boards, BFS optimum ≥ 5 moves). A position-only agent cannot know the board, so the observation includes it. PPO (2×128 MLP, 400k steps, 1 seed) with two observations: **full** = one-hot position + jump offset of every square; **local** = position + landing offset and invalid flag for each of the 6 dice values (one-move lookahead). Metrics are on the 50 unseen boards.
-
-| Agent | Success | Moves / BFS optimum | Optimal on |
-|---|---|---|---|
-| Random policy | 100% | 3.09 | 0% |
-| Position-only tabular Q (trained on 1 board) | 18% | 1.78 (successful games) | 2% |
-| PPO, full board observation | 78% | 1.48 | 12% |
-| PPO, local lookahead observation | **100%** | **1.03** | **84%** |
-
-Findings:
-- **Without the board in its observation the learned policy does not transfer** (18% success): it memorised one board's layout.
-- **Generalisation works with the right observation, and more information was not better**: the local lookahead agent is near-optimal on boards it never saw, while the full-information agent (a harder 60-dim input where the network must infer shortest paths itself) failed 22% of games within the cap. This single-seed result probably reflects the 400k-step budget; I did not test longer training or more seeds.
-- **Adaptation** (position-only Q-Learning, board swapped after 3000 episodes; plot in `figures/dynamic_adaptation.png`): both test boards happened to have BFS optimum 5. With ε kept at 0.05 the agent stayed at ≈6.2 moves/episode for about 2700 episodes after the swap and improved to ≈5.3 in the last 300. With ε reset to 0.3 it averaged ≈6.7 over the first 1500 episodes and ≈6.2 over the last 1500. These are training moves, so the higher ε adds random moves and the two curves do not compare policy quality directly. With one seed and one pair of boards, I draw no conclusion beyond "after a change the old values mislead the agent and it must unlearn them".
-
-## Challenge 5 – DQN vs tabular Q-Learning on larger boards (`src/large_boards.py`, `results/large_boards.json`)
-Boards built by `make_large` (n/12.5 snakes and ladders, no reward cycles; the N=100 board here differs from the core Exp3 board). Spec reward, deterministic core game, 2 seeds. Q-Learning: 15k/40k/80k episodes; DQN (SB3, same hyper-parameters as core): 200k/400k/800k steps.
-
-| Board | BFS optimum | Q-Learning moves | DQN moves | Q-Learning episodes to converge* | DQN episodes to converge* | Q-Learning time | DQN time |
-|---|---|---|---|---|---|---|---|
-| N=100 | 12 | 12 / 12 | 12 / 12 | ≈5,700 | ≈2,300 | 2 s | 113 s |
-| N=200 | 16 | 17 / 17 | 17 / 17 | ≈20,300 | ≈3,900 | 10 s | 214 s |
-| N=400 | 20 | 20 / 20 | 20 / 20 | ≈38,800 | ≈5,500 | 20 s | 331 s |
-
-\*first training episode where the rolling-100 mean moves ≤ 1.25 × optimum.
-- Both reach 100% success everywhere; on N=200 both settle on 17 moves, one above the optimum (both seeds), so neither is perfect.
-- DQN's advantage in *episodes* grows with board size (2.5× → 5× → 7×), consistent with the network sharing what it learns between squares while the table must visit every (square, action) pair. The two use different exploration schedules and budgets, which also affects these ratios.
-- In *wall-clock time* tabular Q-Learning is about 16–47× cheaper at every size tested, so DQN's sample-efficiency only pays off when environment steps are expensive. Boards of up to 400 squares are still far below where a table stops fitting in memory, which is where DQN becomes necessary.
-
-## Challenge 2 – Limited special action: one snake shield (`src/special_action.py`, `results/special_action.json`)
-Tested on the random-dice game (with agent-chosen dice the agent can already steer around snakes, so a shield adds little there). State = (square, shield left ∈ {0,1}); action = (dice mode, use shield) → 4 actions. Spending the shield consumes it whether or not it was needed; if the roll lands on a snake head the snake is ignored (the agent stays on that square, −1). Reference = exact value iteration on the extended state; Q-Learning 30k/60k/100k episodes, 3 seeds, 3000 evaluation games, expected turns to finish (lower is better).
-
-| Board | Optimal, no shield | Optimal, with shield | Q-Learning, no shield | Q-Learning, with shield |
-|---|---|---|---|---|
-| N=30 | 15.02 | 12.82 | 15.39 | 14.78 |
-| N=50 | 20.94 | 18.10 | 21.63 | **21.65** |
-| N=100 | 49.40 | 44.84 | 53.66 | 45.85 |
-
-- The shield is worth 2–5 turns under optimal play. The optimal policy spends it in stretches of squares just before a snake head (e.g. squares 18–22 on N=30), i.e. it is a *positional* decision, which is why the shield flag must be in the state.
-- Q-Learning exploited it fully on N=100 (45.9 vs 44.8) and partly on N=30, but **not at all on N=50** (21.65, same as without a shield): with the doubled state space and the same training budget it had not found the use of the shield. More episodes or a lower learning rate would probably fix this; I did not test that. Win rate is 100% in all cases.
-
-## Challenge 4 – Two players (`src/multiplayer.py`, `results/multiplayer.json`)
-Two players race on the same board with random dice and the dice-mode decision from Challenge 1 (one die / lower of two); first to land exactly on N wins; no captures or blocking, so the game is a pure race. The agent sees (own square, opponent square), learns tabular Q-Learning (80k / 150k episodes, reward +1 win / −1 loss), first mover is random. 3 seeds, 3000 evaluation games each. "Mirror" = the opponent's own rule playing against itself (what no learning gives, ≈50%).
-
-| Opponent | N=30 win rate (mirror) | N=50 win rate (mirror) |
-|---|---|---|
-| rule: always one die | 53.9% (50.3%) | 55.0% (50.4%) |
-| rule: random mode | 58.1% (50.7%) | 61.2% (49.2%) |
-| rule: optimal solo policy (value iteration) | 48.9% (50.2%) | 48.2% (51.7%) |
-
-- The agent beats the weak rules (one die, random mode) by learning the better mode on the squares where it matters. The edge is modest (4–11 points) because the dice dominate a race game.
-- Against the optimal solo policy the agent stays at ~48–49%. The players cannot block each other, so there is probably little to gain over that policy; the deficit is likely learning error from tabular Q on a 900–2500-state space with sparse ±1 reward (not tested).
-- The opponent's square is part of the state, so the agent could change its risk-taking depending on who is ahead. I did not measure whether this helps.
-
 ## Overall status
 Core project (Q-Learning, SARSA, DQN, PPO, A2C × 3 boards) and all six advanced challenges are implemented and reported above. Known limits: small seed counts (2–5), a deterministic evaluation environment for the core game, the dynamic-board PPO result is single-seed, and the random-dice shield result on N=50 was an under-trained Q-Learning case.
-#   s m a r t - d i c e - r l  
- 
