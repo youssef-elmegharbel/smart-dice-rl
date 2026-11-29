@@ -1,0 +1,242 @@
+[
+ {
+  "board": "Exp1_N30",
+  "variant": "spec (+100/+20/-1/-20/-10)",
+  "bfs": 5,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 5.0,
+  "conv_eps": 1327.0,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp1_N30",
+  "variant": "sparse (goal only)",
+  "bfs": 5,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 5.0,
+  "conv_eps": 1325.2,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp1_N30",
+  "variant": "step-penalty only",
+  "bfs": 5,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 5.0,
+  "conv_eps": 1306.8,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp1_N30",
+  "variant": "spec + potential shaping",
+  "bfs": 5,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 5.0,
+  "conv_eps": 1322.6,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp1_N30",
+  "variant": "spec + naive progress bonus",
+  "bfs": 5,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 100.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Exp1_N30",
+  "variant": "big ladder (+50)",
+  "bfs": 5,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 100.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "spec (+100/+20/-1/-20/-10)",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2528.4,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "sparse (goal only)",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2724.4,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "step-penalty only",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2601.6,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "spec + potential shaping",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2520.0,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "spec + naive progress bonus",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Exp2_N50",
+  "variant": "big ladder (+50)",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "spec (+100/+20/-1/-20/-10)",
+  "bfs": 12,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 12.0,
+  "conv_eps": 7120.4,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "sparse (goal only)",
+  "bfs": 12,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 12.0,
+  "conv_eps": 7175.0,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "step-penalty only",
+  "bfs": 12,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 12.0,
+  "conv_eps": 7205.8,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "spec + potential shaping",
+  "bfs": 12,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 12.0,
+  "conv_eps": 7044.6,
+  "never_converged": 0
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "spec + naive progress bonus",
+  "bfs": 12,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 300.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Exp3_N100",
+  "variant": "big ladder (+50)",
+  "bfs": 12,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 300.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "spec (+100/+20/-1/-20/-10)",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "sparse (goal only)",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2841.0,
+  "never_converged": 0
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "step-penalty only",
+  "bfs": 7,
+  "solved": "5/5",
+  "optimal": "5/5",
+  "eval_moves": 7.0,
+  "conv_eps": 2808.4,
+  "never_converged": 0
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "spec + potential shaping",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "spec + naive progress bonus",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ },
+ {
+  "board": "Hack_N50 (reward cycle)",
+  "variant": "big ladder (+50)",
+  "bfs": 7,
+  "solved": "0/5",
+  "optimal": "0/5",
+  "eval_moves": 150.0,
+  "conv_eps": NaN,
+  "never_converged": 5
+ }
+]

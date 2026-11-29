@@ -1,0 +1,111 @@
+
+=== Exp1_N30  (BFS optimum = 5 moves) ===
+BEFORE training (random policy, 200 games): success 100%, avg moves 16.8 (cap 100)
+One random-policy game, move by move:
+  roll 6 -> square   7  reward -1
+  roll 4 -> square  11  reward -1
+  roll 4 -> square  15  reward -1
+  roll 2 -> square   6  reward -20
+  roll 2 -> square   8  reward -1
+  roll 1 -> square   9  reward -1
+  roll 1 -> square  10  reward -1
+  roll 1 -> square  11  reward -1
+  roll 2 -> square  13  reward -1
+  roll 5 -> square  18  reward -1
+  roll 4 -> square  26  reward +20
+  roll 6 -> square  26  reward -10
+  roll 4 -> square  30  reward +100
+  -> success=True, moves=13, return=81
+AFTER training (3000 Q-Learning episodes): greedy game:
+  roll 6 -> square   7  reward -1
+  roll 4 -> square  11  reward -1
+  roll 3 -> square  20  reward +20
+  roll 5 -> square  29  reward +20
+  roll 1 -> square  30  reward +100
+  -> success=True, moves=5, return=138
+
+=== Exp2_N50  (BFS optimum = 7 moves) ===
+BEFORE training (random policy, 200 games): success 100%, avg moves 23.7 (cap 150)
+One random-policy game, move by move:
+  roll 6 -> square   7  reward -1
+  roll 4 -> square  11  reward -1
+  roll 4 -> square  15  reward -1
+  roll 2 -> square  26  reward +20
+  roll 2 -> square  13  reward -20
+  roll 1 -> square   7  reward -20
+  roll 1 -> square   8  reward -1
+  roll 1 -> square   9  reward -1
+  roll 2 -> square  11  reward -1
+  roll 5 -> square  16  reward -1
+  roll 4 -> square  20  reward -1
+  roll 6 -> square  26  reward -1
+  roll 4 -> square  30  reward -1
+  roll 4 -> square  22  reward -20
+  roll 6 -> square  13  reward -20
+  roll 5 -> square  18  reward -1
+  roll 4 -> square  22  reward -1
+  roll 4 -> square  26  reward -1
+  roll 4 -> square  30  reward -1
+  roll 6 -> square  36  reward -1
+  roll 2 -> square  38  reward -1
+  roll 5 -> square  43  reward -1
+  roll 5 -> square  48  reward -1
+  roll 1 -> square  49  reward -1
+  roll 3 -> square  49  reward -10
+  roll 6 -> square  49  reward -10
+  roll 4 -> square  49  reward -10
+  roll 1 -> square  50  reward +100
+  -> success=True, moves=28, return=-9
+AFTER training (6000 Q-Learning episodes): greedy game:
+  roll 1 -> square  11  reward +20
+  roll 6 -> square  26  reward +20
+  roll 6 -> square  32  reward -1
+  roll 6 -> square  38  reward -1
+  roll 5 -> square  43  reward -1
+  roll 6 -> square  49  reward -1
+  roll 1 -> square  50  reward +100
+  -> success=True, moves=7, return=136
+
+=== Exp3_N100  (BFS optimum = 12 moves) ===
+BEFORE training (random policy, 200 games): success 100%, avg moves 52.5 (cap 300)
+One random-policy game, move by move:
+  roll 6 -> square   7  reward -1
+  roll 4 -> square  11  reward -1
+  roll 4 -> square  15  reward -1
+  roll 2 -> square  17  reward -1
+  roll 2 -> square  19  reward -1
+  roll 1 -> square  20  reward -1
+  roll 1 -> square  21  reward -1
+  roll 1 -> square  22  reward -1
+  roll 2 -> square  24  reward -1
+  roll 5 -> square  29  reward -1
+  roll 4 -> square  33  reward -1
+  roll 6 -> square  39  reward -1
+  roll 4 -> square  43  reward -1
+  roll 4 -> square  47  reward -1
+  roll 6 -> square  53  reward -1
+  roll 5 -> square  58  reward -1
+  roll 4 -> square  62  reward -1
+  roll 4 -> square  84  reward +20
+  roll 4 -> square  88  reward -1
+  roll 6 -> square  94  reward -1
+  roll 2 -> square  96  reward -1
+  roll 5 -> square  96  reward -10
+  roll 5 -> square  96  reward -10
+  roll 1 -> square  97  reward -1
+  roll 3 -> square 100  reward +100
+  -> success=True, moves=25, return=79
+AFTER training (15000 Q-Learning episodes): greedy game:
+  roll 6 -> square   7  reward -1
+  roll 6 -> square  24  reward +20
+  roll 1 -> square  25  reward -1
+  roll 6 -> square  31  reward -1
+  roll 6 -> square  37  reward -1
+  roll 6 -> square  43  reward -1
+  roll 6 -> square  49  reward -1
+  roll 6 -> square  79  reward +20
+  roll 5 -> square  84  reward -1
+  roll 6 -> square  67  reward -20
+  roll 4 -> square  97  reward +20
+  roll 3 -> square 100  reward +100
+  -> success=True, moves=12, return=133

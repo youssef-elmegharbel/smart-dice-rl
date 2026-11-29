@@ -1,0 +1,44 @@
+
+=== Exp1_N30: BFS minimum 5 moves ===
+  value iteration        moves   5  return    138  discounted  133.08  path [1, 2, 8, 20, 26, 30]
+  QLearning seed 0       moves   5  return    138  discounted  133.08  path [1, 7, 11, 20, 29, 30]
+  QLearning seed 1       moves   5  return    138  discounted  133.08  path [1, 6, 9, 20, 29, 30]
+  QLearning seed 2       moves   5  return    138  discounted  133.08  path [1, 6, 12, 20, 29, 30]
+  SARSA seed 0           moves   5  return    138  discounted  133.08  path [1, 6, 8, 20, 26, 30]
+  SARSA seed 1           moves   5  return    138  discounted  133.08  path [1, 7, 8, 20, 29, 30]
+  SARSA seed 2           moves   5  return    138  discounted  133.08  path [1, 6, 8, 20, 26, 30]
+
+=== Exp2_N50: BFS minimum 7 moves ===
+  value iteration        moves   7  return    136  discounted  130.09  path [1, 11, 26, 29, 35, 40, 45, 50]
+  QLearning seed 0       moves   7  return    136  discounted  130.09  path [1, 11, 26, 32, 38, 43, 49, 50]
+  QLearning seed 1       moves   7  return    136  discounted  130.09  path [1, 11, 26, 32, 38, 43, 49, 50]
+  QLearning seed 2       moves   7  return    136  discounted  130.09  path [1, 11, 26, 32, 38, 43, 49, 50]
+  SARSA seed 0           moves   7  return    136  discounted  129.67  path [1, 11, 16, 19, 38, 42, 46, 50]
+  SARSA seed 1           moves   7  return    136  discounted  130.09  path [1, 11, 26, 32, 38, 41, 47, 50]
+  SARSA seed 2           moves   7  return    136  discounted  130.09  path [1, 11, 26, 32, 38, 43, 46, 50]
+
+=== Exp3_N100: BFS minimum 12 moves ===
+  value iteration        moves  12  return    133  discounted  121.07  path [1, 7, 24, 25, 31, 37, 43, 49, 79, 84, 67, 97, 100]
+  QLearning seed 0       moves  12  return    133  discounted  121.07  path [1, 7, 24, 25, 31, 37, 43, 49, 79, 84, 67, 97, 100]
+  QLearning seed 1       moves  12  return    133  discounted  121.07  path [1, 7, 24, 25, 31, 37, 43, 49, 79, 84, 67, 97, 100]
+  QLearning seed 2       moves  12  return    133  discounted  121.07  path [1, 7, 24, 25, 31, 37, 43, 49, 79, 84, 67, 97, 100]
+  SARSA seed 0           moves  12  return    131  discounted  119.43  path [1, 7, 24, 30, 35, 41, 45, 49, 79, 85, 91, 95, 100]
+  SARSA seed 1           moves  12  return    131  discounted  119.43  path [1, 7, 24, 29, 35, 41, 43, 49, 79, 85, 88, 94, 100]
+  SARSA seed 2           moves  12  return    131  discounted  119.43  path [1, 7, 24, 30, 36, 41, 45, 49, 79, 85, 91, 97, 100]
+
+=== Q-Learning with fewer episodes (5 seeds) ===
+  Exp1_N30   episodes    150: success 5/5  optimal 5/5  mean moves 5.0
+  Exp1_N30   episodes    300: success 5/5  optimal 5/5  mean moves 5.0
+  Exp1_N30   episodes    750: success 5/5  optimal 5/5  mean moves 5.0
+  Exp1_N30   episodes   1500: success 5/5  optimal 5/5  mean moves 5.0
+  Exp1_N30   episodes   3000: success 5/5  optimal 5/5  mean moves 5.0
+  Exp2_N50   episodes    300: success 5/5  optimal 5/5  mean moves 7.0
+  Exp2_N50   episodes    600: success 5/5  optimal 5/5  mean moves 7.0
+  Exp2_N50   episodes   1500: success 5/5  optimal 5/5  mean moves 7.0
+  Exp2_N50   episodes   3000: success 5/5  optimal 5/5  mean moves 7.0
+  Exp2_N50   episodes   6000: success 5/5  optimal 5/5  mean moves 7.0
+  Exp3_N100  episodes    750: success 5/5  optimal 3/5  mean moves 12.4
+  Exp3_N100  episodes   1500: success 5/5  optimal 5/5  mean moves 12.0
+  Exp3_N100  episodes   3750: success 5/5  optimal 5/5  mean moves 12.0
+  Exp3_N100  episodes   7500: success 5/5  optimal 5/5  mean moves 12.0
+  Exp3_N100  episodes  15000: success 5/5  optimal 5/5  mean moves 12.0

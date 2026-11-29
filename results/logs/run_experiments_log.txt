@@ -1,0 +1,49 @@
+45 jobs, 8 workers
+done Exp3_N100 SARSA s2 2s eval_success=1.00 moves=12.0
+done Exp3_N100 SARSA s1 2s eval_success=1.00 moves=12.0
+done Exp3_N100 SARSA s0 2s eval_success=1.00 moves=12.0
+done Exp3_N100 QLearning s2 3s eval_success=1.00 moves=12.0
+done Exp3_N100 QLearning s0 3s eval_success=1.00 moves=12.0
+done Exp3_N100 QLearning s1 3s eval_success=1.00 moves=12.0
+done Exp3_N100 DQN s1 154s eval_success=1.00 moves=12.0
+done Exp3_N100 DQN s2 152s eval_success=1.00 moves=12.0
+done Exp3_N100 DQN s0 155s eval_success=1.00 moves=12.0
+done Exp2_N50 QLearning s0 1s eval_success=1.00 moves=7.0
+done Exp2_N50 QLearning s1 1s eval_success=1.00 moves=7.0
+done Exp2_N50 QLearning s2 1s eval_success=1.00 moves=7.0
+done Exp2_N50 SARSA s0 1s eval_success=1.00 moves=7.0
+done Exp2_N50 SARSA s1 1s eval_success=1.00 moves=7.0
+done Exp2_N50 SARSA s2 1s eval_success=1.00 moves=7.0
+done Exp3_N100 A2C s0 187s eval_success=1.00 moves=12.0
+done Exp3_N100 A2C s1 188s eval_success=1.00 moves=12.0
+done Exp3_N100 PPO s1 199s eval_success=1.00 moves=12.0
+done Exp3_N100 PPO s2 199s eval_success=1.00 moves=12.0
+done Exp2_N50 DQN s1 46s eval_success=1.00 moves=7.0
+done Exp2_N50 DQN s0 46s eval_success=1.00 moves=8.0
+done Exp3_N100 PPO s0 200s eval_success=1.00 moves=12.0
+done Exp2_N50 DQN s2 58s eval_success=1.00 moves=8.0
+done Exp1_N30 QLearning s0 0s eval_success=1.00 moves=5.0
+done Exp1_N30 QLearning s1 0s eval_success=1.00 moves=5.0
+done Exp1_N30 QLearning s2 0s eval_success=1.00 moves=5.0
+done Exp1_N30 SARSA s0 0s eval_success=1.00 moves=5.0
+done Exp1_N30 SARSA s1 0s eval_success=1.00 moves=5.0
+done Exp1_N30 SARSA s2 0s eval_success=1.00 moves=5.0
+done Exp2_N50 PPO s0 78s eval_success=1.00 moves=7.0
+done Exp1_N30 DQN s0 26s eval_success=1.00 moves=5.0
+done Exp2_N50 A2C s1 75s eval_success=1.00 moves=7.0
+done Exp2_N50 A2C s0 76s eval_success=1.00 moves=7.0
+done Exp2_N50 A2C s2 75s eval_success=1.00 moves=7.0
+done Exp2_N50 PPO s2 79s eval_success=1.00 moves=7.0
+done Exp2_N50 PPO s1 79s eval_success=1.00 moves=7.0
+done Exp1_N30 DQN s1 28s eval_success=1.00 moves=5.0
+done Exp1_N30 DQN s2 27s eval_success=1.00 moves=5.0
+done Exp1_N30 PPO s0 38s eval_success=1.00 moves=5.0
+done Exp1_N30 A2C s0 36s eval_success=1.00 moves=5.0
+done Exp1_N30 PPO s1 39s eval_success=1.00 moves=5.0
+done Exp1_N30 A2C s1 36s eval_success=1.00 moves=5.0
+done Exp1_N30 PPO s2 39s eval_success=1.00 moves=5.0
+done Exp3_N100 A2C s2 174s eval_success=1.00 moves=12.0
+done Exp1_N30 A2C s2 32s eval_success=1.00 moves=5.0
+Exp1_N30 BFS optimal moves: 5
+Exp2_N50 BFS optimal moves: 7
+Exp3_N100 BFS optimal moves: 12

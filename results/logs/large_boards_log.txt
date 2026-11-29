@@ -1,0 +1,12 @@
+{'name': 'N=100', 'algo': 'QLearning', 'seed': 1, 'opt': 12, 'secs': 2.3856325149536133, 'episodes': 15000, 'conv_episode': 5751, 'eval_return': 152.0, 'eval_moves': 12.0, 'eval_success': 1.0}
+{'name': 'N=100', 'algo': 'QLearning', 'seed': 0, 'opt': 12, 'secs': 2.3751380443573, 'episodes': 15000, 'conv_episode': 5595, 'eval_return': 152.0, 'eval_moves': 12.0, 'eval_success': 1.0}
+{'name': 'N=200', 'algo': 'QLearning', 'seed': 0, 'opt': 16, 'secs': 9.94007921218872, 'episodes': 40000, 'conv_episode': 20351, 'eval_return': 168.0, 'eval_moves': 17.0, 'eval_success': 1.0}
+{'name': 'N=200', 'algo': 'QLearning', 'seed': 1, 'opt': 16, 'secs': 9.857914447784424, 'episodes': 40000, 'conv_episode': 20194, 'eval_return': 168.0, 'eval_moves': 17.0, 'eval_success': 1.0}
+{'name': 'N=100', 'algo': 'DQN', 'seed': 0, 'opt': 12, 'secs': 112.61134648323059, 'episodes': 14065, 'conv_episode': 2327, 'eval_return': 152.0, 'eval_moves': 12.0, 'eval_success': 1.0}
+{'name': 'N=100', 'algo': 'DQN', 'seed': 1, 'opt': 12, 'secs': 113.01305484771729, 'episodes': 14049, 'conv_episode': 2259, 'eval_return': 152.0, 'eval_moves': 12.0, 'eval_success': 1.0}
+{'name': 'N=200', 'algo': 'DQN', 'seed': 1, 'opt': 16, 'secs': 212.84656429290771, 'episodes': 18911, 'conv_episode': 3896, 'eval_return': 168.0, 'eval_moves': 17.0, 'eval_success': 1.0}
+{'name': 'N=200', 'algo': 'DQN', 'seed': 0, 'opt': 16, 'secs': 215.13681435585022, 'episodes': 18880, 'conv_episode': 3909, 'eval_return': 168.0, 'eval_moves': 17.0, 'eval_success': 1.0}
+{'name': 'N=400', 'algo': 'QLearning', 'seed': 0, 'opt': 20, 'secs': 20.250652551651, 'episodes': 80000, 'conv_episode': 38594, 'eval_return': 144.0, 'eval_moves': 20.0, 'eval_success': 1.0}
+{'name': 'N=400', 'algo': 'QLearning', 'seed': 1, 'opt': 20, 'secs': 19.951383352279663, 'episodes': 80000, 'conv_episode': 38918, 'eval_return': 144.0, 'eval_moves': 20.0, 'eval_success': 1.0}
+{'name': 'N=400', 'algo': 'DQN', 'seed': 1, 'opt': 20, 'secs': 330.77285981178284, 'episodes': 30792, 'conv_episode': 5527, 'eval_return': 144.0, 'eval_moves': 20.0, 'eval_success': 1.0}
+{'name': 'N=400', 'algo': 'DQN', 'seed': 0, 'opt': 20, 'secs': 330.9078686237335, 'episodes': 30793, 'conv_episode': 5462, 'eval_return': 144.0, 'eval_moves': 20.0, 'eval_success': 1.0}
