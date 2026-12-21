@@ -2,12 +2,22 @@
 
 An agent learns to play a Snakes and Ladders board by choosing the dice value. The project has a Gymnasium environment, 5 RL algorithms (Q-Learning, SARSA, DQN, PPO, A2C), 3 board sizes (30/50/100) with 3 seeds each, and 6 advanced challenges.
 
+- **Notebook:** [`Project2_Smart_Dice_Snakes_Ladders_RL.ipynb`](Project2_Smart_Dice_Snakes_Ladders_RL.ipynb) has the whole project: code, saved results, figures and the report answers.
+- **Web interface:** `python web/app.py` to play the boards, train a tabular agent live and compare the five algorithms.
+
+![Playing a board with the trained agent, and training Q-Learning live](assets/screenshots/web_play.png)
+
+![Episodes to converge for the five algorithms on the three boards](assets/screenshots/web_compare.png)
+
+![Saved training curves on the 50-square board](assets/screenshots/web_curves.png)
+
 ## Project structure
 
 ```
 .
 ├── README.md
 ├── requirements.txt
+├── Project2_Smart_Dice_Snakes_Ladders_RL.ipynb
 ├── src/                 source code (table below)
 ├── results/
 │   ├── runs/            one JSON per board, algorithm and seed (core experiments)
@@ -15,7 +25,8 @@ An agent learns to play a Snakes and Ladders board by choosing the dice value. T
 │   ├── summary.csv      summary table of the core experiments
 │   └── *.json           one result file per challenge
 ├── figures/             all plots
-└── docs/                course project description
+├── web/                 web interface (see web/README.md)
+└── assets/screenshots/  images used in this README
 ```
 
 | File in `src/` | Purpose | Output |
@@ -50,6 +61,20 @@ pip install -r requirements.txt
 ```
 
 ## Usage
+
+### Notebook
+
+Open the notebook in VS Code or Jupyter and run all cells. It trains nothing: tables and curves are computed from the saved files in `results/`. Set `RUN_TRAINING = True` in the setup cell to retrain; new results go to `results_rerun/`, so the saved ones are kept. The notebook trains one run at a time, so the scripts below are faster for a full retrain.
+
+### Web interface
+
+```powershell
+python web/app.py
+```
+
+It opens at http://127.0.0.1:8767. On Windows you can also double-click `web/run.bat`.
+
+### Scripts
 
 Core experiments, then the table and plots, then the demo:
 

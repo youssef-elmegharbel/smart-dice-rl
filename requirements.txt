@@ -7,3 +7,4 @@ gymnasium==1.4.0
 stable-baselines3==2.9.2
 matplotlib==3.11.2
 pandas==3.0.6
+ipykernel            # to run the notebook
