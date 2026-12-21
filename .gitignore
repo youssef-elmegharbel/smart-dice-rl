@@ -20,3 +20,21 @@ Thumbs.db
 # Office lock and temporary files
 ~$*
 *.tmp
+
+
+# Docs and AI-assistant files stay local
+docs/
+*.docx
+*.pptx
+*.pdf
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+DISCUSSION_PREP.md
+.claude/
+.cursor/
+.agents/
+.superpowers/
+
+# Output of retraining from the notebook
+results_rerun/

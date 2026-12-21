@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart dice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Smart dice</div>
+  <button id="theme" class="quiet" style="margin-left:auto" aria-label="Switch light or dark theme">Dark</button>
+</header>
+<main>
+  <section id="p2" role="tabpanel"></section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="zoom"><img alt=""><p></p></dialog>
+<script src="app.js"></script>
+<script src="p2.js"></script>
+<script>start(initP2)</script>
+</body>
+</html>
